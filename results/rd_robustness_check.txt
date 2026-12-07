@@ -1,0 +1,38 @@
+=======================================================
+R&D ROBUSTNESS CHECK: DENOMINATOR EFFECT & MISSING DATA
+=======================================================
+
+1. DENOMINATOR EFFECT CHECK
+---------------------------
+--- Model: Absolute R&D (Log) (Dep Var: ln_RD_Exp) ---
+Obs: 2865
+Energy_Shock_VA Coeff: -0.077132
+P-value: 0.197121
+Standard Error: 0.059802
+RESULT: NEGATIVE but Insignificant
+
+--- Model: Denominator (Log VA) (Dep Var: ln_Value_Added) ---
+Obs: 3132
+Energy_Shock_VA Coeff: -0.214064
+P-value: 0.021331
+Standard Error: 0.092988
+RESULT: SIGNIFICANTLY NEGATIVE (Drop confirmed)
+
+ANALYSIS:
+The Denominator (VA) dropped MORE than the Numerator (R&D).
+This explains why Intensity (R&D/VA) might appear positive or stable despite cuts.
+
+2. MISSING DATA ANALYSIS (N=3132 vs N=2865)
+-------------------------------------------
+Total Rows in Sheet: 3132
+Rows with Missing RD: 267
+
+Mean Comparison (0=Present, 1=Missing):
+            Value_Added  Energy_Shock_VA  Energy_Intensity_VA
+Missing_RD                                                   
+0           4105.694625         0.132069             0.940444
+1           1943.436704         0.070599             0.503423
+
+T-test for Value_Added (Present vs Missing): t=7.7582, p=0.0000
+CONCLUSION: Firms with missing R&D data are significantly SMALLER.
+Risk confirmed: 'Survivor Bias' likely exists. Small firms stopped reporting.
