@@ -64,7 +64,27 @@ $$\ln(LP_{ict}) = \alpha + \gamma (\text{Treated}_i \times \text{Post2021}_t) + 
 
 ---
 
-## 4. Repository Structure
+## 4. Methodological Extensions: Shift-Share, Dynamic Event Study, Causal ML (DML) & Unsupervised Typology
+
+To address mechanical ratio endogeneity (Kronmal, 1993) in contemporaneous intensity controls and move beyond standard linear TWFE, `src/r/09_shift_share_event_study_dml.R` and `src/r/10_industrial_typology_ml.R` implement four publication-grade extensions on the dense 2016–2023 panel:
+
+1. **Ratio-Bias-Free Pre-Period Shift-Share Identification**: Replaces contemporaneous `Energy_Intensity_VA` with strictly predetermined 2016–2020 baseline intensity interacted with country energy prices, plus **Entity FE + Country × Year FE** ($R^2 = 0.900$). Across all four bias-free specifications, `Treated × Post-2021` remains robustly negative (`-0.233*` to `-0.271*`).
+2. **Dynamic Event Study (`ref = 2020`)**: Confirms **flat pre-Phase IV parallel trends across 2016–2020** (all estimates within `[-0.035, +0.002]`, insignificant), followed by a sharp, persistent structural drop in Phase IV (`-0.167*` in 2021, `-0.299***` in 2022, `-0.295***` in 2023).
+3. **5-Fold Cross-Fitted Double/Debiased Machine Learning (DML)**: Implements Chernozhukov et al. (2018) orthogonalization using a country-stratified **GAM + Bagged CART Trees ensemble** (`ATE = -0.396*`, `p = 0.030`), revealing pronounced CATE heterogeneity across pre-2021 energy-intensity quartiles (`Q3 = -0.529**`).
+4. **Outlier-Robust Unsupervised Industrial Typology & Longitudinal Transition Dynamics**: Resolves K-Means outlier hijacking via `log1p` + 1%/99% winsorization, validating optimal **$K = 4$** via peak Average Silhouette Width (`0.439`, $R^2 = 0.610$, min cluster size = `300`). Tracks **365 matched EU country-sector entities** from Pre-2021 to Phase IV: **90.3%** of *Green R&D Pioneers* stayed resilient, **90.3%** of the *Transitioning Majority* remained locked in place (only **3.1%** upgraded), and **70.0%** of *High-Carbon Process Emitters* shifted into *Energy-Intensive Heavy Industry* under the 2021–2023 shock.
+
+<p align="center">
+  <img src="figures/08_event_study_shift_share.png" width="48%" alt="Dynamic Event Study (Shift-Share + Country x Year FE)" />
+  <img src="figures/09_dml_heterogeneous_cate.png" width="48%" alt="5-Fold Cross-Fitted Double/Debiased ML CATE" />
+</p>
+<p align="center">
+  <img src="figures/10_industrial_typology_pca_silhouette.png" width="48%" alt="Outlier-Robust Industrial Archetypes & Silhouette Validation" />
+  <img src="figures/11_transition_dynamics_heatmap.png" width="48%" alt="Longitudinal Industrial Transition Matrix (Pre-2021 vs Phase IV)" />
+</p>
+
+---
+
+## 5. Repository Structure
 
 ```text
 eu-ets-phase4-productivity/
@@ -84,36 +104,37 @@ eu-ets-phase4-productivity/
 │       ├── 02_main_regression.R       # Multi-way FE estimation via fixest
 │       ├── 06_placebo_test.R          # Non-ETS placebo specification
 │       ├── 08_j_curve_story.R         # Productivity J-curve visualizations
+│       ├── 09_shift_share_event_study_dml.R # Shift-Share, Event Study & 5-Fold DML (Causal ML)
+│       ├── 10_industrial_typology_ml.R      # Outlier-Robust Clustering, Silhouette & Transition Matrix
 │       └── replicate_analysis.R       # Full R replication script
-├── figures/                           # High-resolution (300 DPI) empirical & spatial plots
-├── results/                           # Verified econometric output logs
+├── figures/                           # High-resolution (300 DPI) empirical, ML & spatial plots
+├── results/                           # Verified econometric & ML output logs
 ├── requirements.txt
 └── LICENSE
 ```
 
 ---
 
-## 5. Quick Start (Replication)
+## 6. Quick Start (Replication)
 
 ```bash
-# 1. Install Python dependencies
+# 1. Core Python pipeline
 pip install -r requirements.txt
-
-# 2. Run descriptive statistics, econometric suite, and mechanism diagnostics
 python src/python/01_descriptive_stats.py
 python src/python/02_main_regressions.py
 python src/python/03_rd_mechanism_and_bias.py
-
-# 3. Reproduce spatial exposure map and empirical figures
 python src/python/04_spatial_exposure_map.py
 python src/python/05_generate_figures.py
+
+# 2. Advanced R econometric, Causal ML & Unsupervised Typology extensions
+Rscript src/r/09_shift_share_event_study_dml.R
+Rscript src/r/10_industrial_typology_ml.R
 ```
 
 ---
 
-## 6. Ongoing Working Paper Extensions
-- **Pre-period Fixed-Intensity Shift-Share Identification**: Replacing contemporaneous value-added energy intensity with pre-2021 baseline intensity to eliminate mechanical ratio endogeneity completely.
-- **CBAM Phase-In Analysis**: Extending the panel to 2024–2026 to examine the progressive phase-out of free allowances under the EU Carbon Border Adjustment Mechanism (Regulation (EU) 2023/956).
+## 7. Next Research Extension
+- **CBAM Phase-In Analysis (2024–2026)**: Extending the panel to evaluate the progressive phase-out of free allowances under the EU Carbon Border Adjustment Mechanism (Regulation (EU) 2023/956).
 
 ---
 

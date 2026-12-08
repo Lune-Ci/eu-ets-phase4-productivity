@@ -1,0 +1,89 @@
+================================================================================
+REVIEWER-PROOF ECONOMETRIC & CAUSAL ML EXTENSIONS (2016–2023 DENSE PANEL)
+Sample Size N = 3127 | Entities = 396 
+================================================================================
+
+PART 1: SHIFT-SHARE FIXED-INTENSITY IDENTIFICATION (RATIO-BIAS FREE)
+--------------------------------------------------------------------------------
+                                    m1_orig     m2_shiftshare         m3_cty_yr
+                                   (1) Orig    (2) ShiftShare        (3) CtyxYr
+Dependent Var.:                       ln_LP             ln_LP             ln_LP
+                                                                               
+Interact                   -0.0829 (0.0675) -0.2688* (0.1005) -0.2709* (0.1042)
+Energy_Shock_VA          -0.2803** (0.0690)                                    
+Carbon_Intensity        -0.0111*** (0.0002)                                    
+ShiftShare_Energy_Shock                       0.1885 (0.1690)   0.1356 (0.1804)
+Pre_Carbon_Intensity                        -0.0216. (0.0119)                  
+Fixed-Effects:          ------------------- ----------------- -----------------
+Country                                 Yes               Yes                No
+NACE                                    Yes               Yes               Yes
+Year_fac                                Yes               Yes                No
+Country-Year_fac                         No                No               Yes
+Entity                                   No                No                No
+_______________________ ___________________ _________________ _________________
+S.E.: Clustered                    by: NACE          by: NACE          by: NACE
+Observations                          3,127             3,127             3,119
+R2                                  0.73905           0.68973           0.69665
+Within R2                           0.17788           0.02249           0.01708
+
+                             m4_entity_fe  m5_entity_cty_yr
+                             (4) EntityFE    (5) Ent+CtyxYr
+Dependent Var.:                     ln_LP             ln_LP
+                                                           
+Interact                -0.2415* (0.0872) -0.2327* (0.0922)
+Energy_Shock_VA                                            
+Carbon_Intensity                                           
+ShiftShare_Energy_Shock   0.0382 (0.1655)  -0.1545 (0.2095)
+Pre_Carbon_Intensity                                       
+Fixed-Effects:          ----------------- -----------------
+Country                                No                No
+NACE                                   No                No
+Year_fac                              Yes                No
+Country-Year_fac                       No               Yes
+Entity                                Yes               Yes
+_______________________ _________________ _________________
+S.E.: Clustered                  by: NACE          by: NACE
+Observations                        3,127             3,119
+R2                                0.89083           0.89962
+Within R2                         0.03602           0.04068
+---
+Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+PART 2: DYNAMIC EVENT STUDY COEFFICIENTS (REF = 2020)
+--------------------------------------------------------------------------------
+ Year          Est         SE      CI_low      CI_high
+ 2016  0.002102411 0.04389202 -0.08392595  0.088130775
+ 2017 -0.029711719 0.04503516 -0.11798063  0.058557192
+ 2018 -0.034698946 0.04248293 -0.11796550  0.048567605
+ 2019 -0.010358753 0.03416262 -0.07731749  0.056599988
+ 2020  0.000000000 0.00000000  0.00000000  0.000000000
+ 2021 -0.166795029 0.08078937 -0.32514220 -0.008447862
+ 2022 -0.299386779 0.08668804 -0.46929534 -0.129478219
+ 2023 -0.295337598 0.06863231 -0.42985693 -0.160818269
+                               Period
+             Pre-Phase IV (2016-2020)
+             Pre-Phase IV (2016-2020)
+             Pre-Phase IV (2016-2020)
+             Pre-Phase IV (2016-2020)
+             Pre-Phase IV (2016-2020)
+ Phase IV & Energy Crisis (2021-2023)
+ Phase IV & Energy Crisis (2021-2023)
+ Phase IV & Energy Crisis (2021-2023)
+
+
+PART 3: 5-FOLD CROSS-FITTED DOUBLE/DEBIASED MACHINE LEARNING (DML)
+--------------------------------------------------------------------------------
+Overall DML ATE (Clustered by NACE): -0.3957 (SE = 0.1652, p = 0.0301)
+
+Heterogeneous CATE by Pre-2021 Energy-Intensity Quartile (Entity-Clustered SE):
+                            Quartile        Est        SE        Pval   N
+        Q1: Lowest\nEnergy Intensity -0.7611282 0.5224857 0.148351369 780
+  Q2: Moderate-Low\nEnergy Intensity -0.1805048 0.1168468 0.125651294 780
+ Q3: Moderate-High\nEnergy Intensity -0.5294863 0.1596672 0.001276633 780
+       Q4: Highest\nEnergy Intensity -0.1340016 0.1040185 0.200692999 779
+     CI_low     CI_high
+ -1.7852001  0.26294384
+ -0.4095244  0.04851491
+ -0.8424339 -0.21653864
+ -0.3378779  0.06987464
